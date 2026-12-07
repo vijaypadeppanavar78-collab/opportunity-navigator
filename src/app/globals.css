@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-900: #16324F;
+  --color-brand-700: #245B78;
+  --color-brand-500: #2D8195;
+  --color-brand-100: #E5F3F5;
+  --color-accent: #FFB454;
+  --color-accent-strong: #E98B2A;
+  --color-coral: #F07868;
+
+  --color-background: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF2F6;
+  --color-border: #DCE4EC;
+  --color-text: #172B3A;
+  --color-text-muted: #5D6F7E;
+  --color-text-subtle: #758493;
+
+  --color-success: #237A55;
+  --color-success-bg: #E7F5ED;
+  --color-warning: #A65B12;
+  --color-warning-bg: #FFF3DF;
+  --color-danger: #B83C46;
+  --color-danger-bg: #FCEBED;
+  --color-info: #245B78;
+  --color-info-bg: #E8F2F8;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-cta: 12px;
+  --content-max-width: 1200px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
