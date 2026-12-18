@@ -276,4 +276,45 @@ describe("pathway-service", () => {
     expect(summary.completedActivitiesCount).toBe(1);
     expect(summary.continueLearning[0]?.interestSlug).toBe("football");
   });
+
+  it("returns interestFound even when an interest has no reviewed roadmaps yet", async () => {
+    const supabase = {
+      from: (table: string) => ({
+        select: () => ({
+          eq: () => {
+            if (table === "student_profiles") {
+              return { maybeSingle: async () => ({ data: { grade_band: "middle_school" }, error: null }) };
+            }
+            if (table === "interests") {
+              return {
+                eq: () => ({
+                  maybeSingle: async () => ({
+                    data: {
+                      id: "int-1",
+                      category_id: "cat-1",
+                      slug: "athletics",
+                      name: "Athletics & Running",
+                      short_summary: "Track and field",
+                    },
+                    error: null,
+                  }),
+                }),
+              };
+            }
+            if (table === "interest_categories") {
+              return { maybeSingle: async () => ({ data: { id: "cat-1", name: "Sports" }, error: null }) };
+            }
+            return Promise.resolve({ data: [], error: null });
+          },
+        }),
+        upsert: () => ({
+          select: () => ({ single: async () => ({ data: null, error: null }) }),
+        }),
+      }),
+    } as unknown as PathwaySupabaseLike;
+
+    const res = await getPathwayDetail("athletics", undefined, studentUser, { supabase });
+    expect(res.interestFound).toEqual({ slug: "athletics", name: "Athletics & Running" });
+    expect(res.detail).toBeNull();
+  });
 });

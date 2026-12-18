@@ -333,6 +333,7 @@ export async function getPathwayDetail(
   configured: boolean;
   savedGradeBand: GradeBand | null;
   activeGradeBand: GradeBand;
+  interestFound: { slug: string; name: string } | null;
   detail: PathwayDetail | null;
 }> {
   const supabase = await resolveReadableClient(deps?.supabase);
@@ -341,6 +342,7 @@ export async function getPathwayDetail(
       configured: false,
       savedGradeBand: null,
       activeGradeBand: requestedGradeBand ?? "middle_school",
+      interestFound: null,
       detail: null,
     };
   }
@@ -358,9 +360,16 @@ export async function getPathwayDetail(
     : await intChain.maybeSingle!<InterestRow>();
 
   if (intRes.error || !intRes.data) {
-    return { configured: true, savedGradeBand, activeGradeBand, detail: null };
+    return {
+      configured: true,
+      savedGradeBand,
+      activeGradeBand,
+      interestFound: null,
+      detail: null,
+    };
   }
   const interest = intRes.data;
+  const interestFound = { slug: interest.slug, name: interest.name };
 
   const catRes = await supabase
     .from("interest_categories")
@@ -387,7 +396,13 @@ export async function getPathwayDetail(
     reviewedRoadmaps[0];
 
   if (!roadmap) {
-    return { configured: true, savedGradeBand, activeGradeBand, detail: null };
+    return {
+      configured: true,
+      savedGradeBand,
+      activeGradeBand,
+      interestFound,
+      detail: null,
+    };
   }
 
   const stepsQuery = supabase
@@ -502,6 +517,7 @@ export async function getPathwayDetail(
     configured: true,
     savedGradeBand,
     activeGradeBand: roadmap.grade_band,
+    interestFound,
     detail: {
       id: roadmap.id,
       interestId: interest.id,

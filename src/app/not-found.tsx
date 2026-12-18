@@ -9,10 +9,22 @@ export default function NotFound() {
         <p className="text-[16px] text-text-muted">
           The page you are looking for is not available or may be part of an upcoming phase.
         </p>
-        <div className="pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link
+            href="/dashboard"
+            className="inline-flex min-h-[44px] items-center rounded-control bg-brand-900 px-5 text-[14px] font-semibold text-white hover:bg-brand-700"
+          >
+            Open Dashboard
+          </Link>
+          <Link
+            href="/explore"
+            className="inline-flex min-h-[44px] items-center rounded-control border border-border bg-surface px-5 text-[14px] font-semibold text-brand-900 hover:bg-surface-muted"
+          >
+            Explore fields
+          </Link>
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center rounded-control bg-brand-900 px-5 text-[14px] font-semibold text-white hover:bg-brand-700"
+            className="inline-flex min-h-[44px] items-center rounded-control px-4 text-[14px] font-semibold text-brand-700 hover:bg-surface-muted"
           >
             Return home
           </Link>
